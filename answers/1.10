@@ -1,0 +1,12 @@
+docker exec -it my-backend-container /bin/sh
+
+Explanation:
+- docker exec -it opens an interactive shell inside the running backend container.
+- This makes it possible to inspect files and system information from inside the container.
+- Once inside the container, the command cat /etc/*release can be used to check the operating system.
+
+
+Why /bin/sh and not /bin/bash?
+
+A lot of slim Docker images do not include bash.
+sh is more portable and safer for containers like this.

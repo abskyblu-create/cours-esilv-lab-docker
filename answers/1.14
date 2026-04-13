@@ -1,0 +1,18 @@
+docker stop my-backend-container
+docker stop my-frontend-container
+docker rm my-backend-container
+docker rm my-frontend-container
+docker rmi -f my-backend
+docker rmi -f ankitdevinci/my-backend
+docker rmi -f my-frontend
+
+Explanation:
+- The running backend and frontend containers are stopped first.
+- The containers are then removed from the local machine.
+- Finally, the local Docker images created during the lab are deleted.
+
+Why this cleaner? -> This step is the cleanup step for stopping containers and removing local images.
+
+it is specific
+it matches the containers and images we are naming in this project
+easier to understand later than a generic loop command

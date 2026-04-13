@@ -1,0 +1,24 @@
+docker network create my-network
+
+docker run -d --name my-backend-container --network my-network -p 8080:5000 -e CURRENT_ENVIRONMENT=dev -e FLASK_APP=app.py ankitdevinci/my-backend
+
+docker build -t my-frontend .
+docker run -d --name my-frontend-container --network my-network -p 3000:80 -e WS_BACK_URL=http://my-backend-container:5000 my-frontend
+
+Explanation:
+- A Docker network is created so the frontend and backend containers can communicate with each other.
+- The backend container is started first on the shared network.
+- The frontend container is started on the same network and uses WS_BACK_URL to call the backend by container name.
+
+
+Important note
+The line:
+
+docker build -t my-frontend .
+
+is meant to be run from: app/front
+
+So later when we actually execute, we'll run:
+
+backend commands from app/back
+frontend build from app/front

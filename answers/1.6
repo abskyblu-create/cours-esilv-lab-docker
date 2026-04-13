@@ -1,0 +1,9 @@
+docker login
+docker tag my-backend ankitdevinci/my-backend
+docker push ankitdevinci/my-backend
+
+Explanation:
+- docker login authenticates Docker with Docker Hub.
+- docker tag renames the local image using the Docker Hub format username/image-name.
+- docker push uploads the backend image to my Docker Hub repository so it can be reused on other machines.
+

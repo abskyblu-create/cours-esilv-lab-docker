@@ -1,0 +1,14 @@
+docker-compose up -d --scale backend=3
+
+Explanation:
+- docker-compose up -d starts the services in detached mode.
+- The option --scale backend=3 starts three backend container instances.
+- This makes it possible to observe different backend hostnames when the frontend communicates with the service.
+
+----------------------
+
+Small note
+Some setups first do:
+
+docker-compose down
+docker-compose up -d --scale backend=3

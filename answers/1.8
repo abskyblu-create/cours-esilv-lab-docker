@@ -1,0 +1,6 @@
+docker run -d -p 8080:5000 -e CURRENT_ENVIRONMENT=dev -e FLASK_APP=app.py ankitdevinci/my-backend
+
+Explanation:
+- The image is started in detached mode using -d, so the container keeps running in the background.
+- Port 8080 on the host is mapped to port 5000 inside the container.
+- The environment variables are passed again so the Flask backend starts correctly.

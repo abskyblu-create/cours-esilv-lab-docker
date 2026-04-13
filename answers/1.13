@@ -1,0 +1,23 @@
+docker exec -it my-backend-container /bin/sh
+cd /app/logs
+cat my-messages.log
+
+Explanation:
+- docker exec -it opens an interactive shell inside the running backend container.
+- The logs directory is checked inside the container filesystem.
+- cat my-messages.log displays the values previously written using the /write endpoint.
+
+
+
+This step is about testing the backend /write/... endpoint and checking the log file inside the container.
+
+
+What this step represents
+
+Before checking the file, the backend endpoint would be called like:
+
+http://localhost:8080/write/hello
+
+That writes a new line into:
+
+/app/logs/my-messages.log

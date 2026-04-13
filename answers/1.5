@@ -1,0 +1,6 @@
+docker run -p 8080:5000 -e CURRENT_ENVIRONMENT=dev -e FLASK_APP=app.py my-backend
+
+Explanation:
+- The backend requires the CURRENT_ENVIRONMENT variable to start correctly.
+- FLASK_APP=app.py tells Flask which application file to run.
+- Port 8080 on the host is mapped to port 5000 inside the container, so the service can be accessed in the browser.
